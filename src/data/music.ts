@@ -6,6 +6,10 @@ export interface Segment {
 }
 
 export interface BandPhoto {
+  /* One srcSet per format, in the order <picture> reads them: the best savings
+     first, the JPEG last, which is what an engine that knows neither finds. */
+  avifSrcSet: string;
+  webpSrcSet: string;
   src: string;
   srcSet: string;
   alt: string;
@@ -36,54 +40,32 @@ const photo = (
   width: number,
   height: number,
   large: string,
-): BandPhoto => ({
-  src: publicUrl(`band/${file}-640.jpg`),
-  srcSet: `${publicUrl(`band/${file}-640.jpg`)} 640w, ${large}`,
-  alt,
-  venue,
-  photographer,
-  width,
-  height,
-});
+): BandPhoto => {
+  /* One stem builds all three sets, because the resample keeps every candidate
+     at its source's pixel box: the AVIF of a width always exists where the
+     JPEG of that width does. */
+  const set = (ext: string) =>
+    `${publicUrl(`band/${file}-640.${ext}`)} 640w, ${publicUrl(`band/${large}.${ext}`)} ${width}w`;
+
+  return {
+    avifSrcSet: set('avif'),
+    webpSrcSet: set('webp'),
+    src: publicUrl(`band/${file}-640.jpg`),
+    srcSet: set('jpg'),
+    alt,
+    venue,
+    photographer,
+    width,
+    height,
+  };
+};
 
 export const BAND_PHOTOS: BandPhoto[] = [
-  photo(
-    '1',
-    'pre-amplifest',
-    '@ Post-Amplifest Session 2014',
-    'Photo by Maria do Carmo Louceiro',
-    800,
-    533,
-    `${publicUrl('band/1.jpg')} 800w`,
-  ),
-  photo('2', 'amplifest', '@ Amplifest 2015', 'Photo by Lais Pereira', 1280, 853, `${publicUrl('band/2.jpg')} 1280w`),
-  photo(
-    '3',
-    'amplifest',
-    '@ Amplifest 2015',
-    'Photo by Lais Pereira',
-    1600,
-    1059,
-    `${publicUrl('band/3-1600.jpg')} 1600w`,
-  ),
-  photo(
-    '4',
-    'barracuda',
-    '@ Barracuda 2020',
-    'Photo by Pedro Sousa',
-    1600,
-    1067,
-    `${publicUrl('band/4-1600.jpg')} 1600w`,
-  ),
-  photo(
-    '5',
-    'ferro bar',
-    '@ Ferro Bar 2019',
-    'Photo by David Madeira',
-    1600,
-    1067,
-    `${publicUrl('band/5-1600.jpg')} 1600w`,
-  ),
+  photo('1', 'pre-amplifest', '@ Post-Amplifest Session 2014', 'Photo by Maria do Carmo Louceiro', 800, 533, '1'),
+  photo('2', 'amplifest', '@ Amplifest 2015', 'Photo by Lais Pereira', 1280, 853, '2'),
+  photo('3', 'amplifest', '@ Amplifest 2015', 'Photo by Lais Pereira', 1600, 1059, '3-1600'),
+  photo('4', 'barracuda', '@ Barracuda 2020', 'Photo by Pedro Sousa', 1600, 1067, '4-1600'),
+  photo('5', 'ferro bar', '@ Ferro Bar 2019', 'Photo by David Madeira', 1600, 1067, '5-1600'),
 ];
 
 const seg = (text: string, em?: boolean): Segment => ({ text, em });
@@ -117,8 +99,7 @@ export const MUSIC_DESCRIPTION: Segment[][] = [
   [
     seg(
       `Today I'm challenging myself to play exploratory music, since I'm deeply into
-      electronic music, effects and synthesizers. I'm trying to find a balance between the two,
-      possibly a mix of both, my grounded area, post-rock, and ambient music, using an alter ego
+      electronic music, effects and synthesizers. I'm trying to find a balance between my grounded area, post-rock, and ambient music, using an alter ego
       called `,
     ),
     seg('Sir Sun', true),

@@ -587,6 +587,13 @@
     background-color: var(--bg-raised);
   }
 
+  /* A picture sits inline at rest, which would leave the width-forced img
+     inside it — in the exposed frame and in every thumb — no block to fill. */
+  .media-frame picture,
+  .thumb picture {
+    display: block;
+  }
+
   /* the active photo is remounted by key, so the fade replays on every slide */
   .media-frame img {
     animation: media-fade var(--duration-slow) var(--ease-out);

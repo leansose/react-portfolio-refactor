@@ -6,6 +6,40 @@ interface BandCarouselProps {
   photos: BandPhoto[];
 }
 
+/* The exposed column is capped at 760px by `.media-col`, a thumb is the 160px
+   it is drawn at. These are what the browser resolves a candidate against, so
+   they belong with the picture rather than with the data. */
+const EXPOSED_SIZES = '(min-width: 760px) 760px, calc(100vw - 2 * clamp(16px, 5vw, 48px))';
+const THUMB_SIZES = '160px';
+
+interface BandImageProps {
+  photo: BandPhoto;
+  sizes: string;
+  loading?: 'lazy';
+}
+
+/* One resource is read per visitor: the sources run best-savings first and the
+   img carries the JPEG an engine with neither format still understands. */
+function BandImage({ photo, sizes, loading }: BandImageProps) {
+  return (
+    <picture>
+      <source type="image/avif" srcSet={photo.avifSrcSet} sizes={sizes} />
+      <source type="image/webp" srcSet={photo.webpSrcSet} sizes={sizes} />
+      <img
+        src={photo.src}
+        srcSet={photo.srcSet}
+        sizes={sizes}
+        decoding="async"
+        loading={loading}
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        className="w-full object-cover"
+      />
+    </picture>
+  );
+}
+
 function BandCarousel({ photos }: BandCarouselProps) {
   const [active, setActive] = useState(0);
   const slidesRef = useRef<HTMLLIElement[]>([]);
@@ -48,17 +82,7 @@ function BandCarousel({ photos }: BandCarouselProps) {
     <div>
       <figure className="media-col">
         <div className="media-frame">
-          <img
-            key={photo.src}
-            src={photo.src}
-            srcSet={photo.srcSet}
-            sizes="(min-width: 760px) 760px, calc(100vw - 2 * clamp(16px, 5vw, 48px))"
-            decoding="async"
-            alt={photo.alt}
-            width={photo.width}
-            height={photo.height}
-            className="w-full object-cover"
-          />
+          <BandImage key={photo.src} photo={photo} sizes={EXPOSED_SIZES} />
         </div>
 
         <figcaption aria-live="polite" className="mt-2 flex flex-wrap items-baseline gap-x-4">
@@ -102,14 +126,7 @@ function BandCarousel({ photos }: BandCarouselProps) {
                 onClick={() => goTo(index)}
                 className="thumb w-40"
               >
-                <img
-                  loading="lazy"
-                  src={item.src}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  className="w-full object-cover"
-                />
+                <BandImage photo={item} sizes={THUMB_SIZES} loading="lazy" />
               </button>
             </li>
           ))}
