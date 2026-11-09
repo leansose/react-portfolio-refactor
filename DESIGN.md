@@ -255,7 +255,10 @@ page.
 The section anatomy is fixed and reusable: `.section-head` holds eyebrow → title → lead with 16px
 between siblings and only 4px between an eyebrow and what it labels, then `.section-body` follows.
 Content lists use `.stack` (16px), dense row lists use `.sub-list` (8px vertical padding per item
-with a 1px top rule), and the form is capped at a 560px measure.
+with a 1px top rule), and the form is capped at a 560px measure. Two blocks leave the container's left
+edge on purpose: `.column-measure` puts a prose body on the page's axis at the 68ch it already held, and
+`.column-form` does the same for the contact head and form together at 560px. Neither changes a line
+length — an eyebrow or lead inside keeps its left edge, which simply becomes the column's.
 
 Responsive change is behavioural, not decorative. Below 768px the navigation bar stops being sticky and
 its eight links collapse into a `Menu` disclosure rather than wrapping — five wrapped rows pinned a
@@ -427,6 +430,12 @@ clicks an arrow, taps a thumbnail, or uses arrows/Home/End on the focused rail, 
 carries the position as `01 / NN` in tabular numerals. Reduced motion removes the smooth scroll to
 the thumbnail, not the fade.
 
+Each photo is one `<picture>` in both slots: AVIF first, WebP second, and the JPEG as the `img` an
+engine that reads neither still finds. The `sizes` attribute names the 760px column (or the 160px
+thumb) so the candidate band resolves against the box the layout actually gives rather than against
+the viewport. `npm run images:resample` regenerates every AVIF and WebP from its own JPEG at the same
+pixel box — the pipeline re-encodes, it never resamples.
+
 ### Back To Top
 The primary button treatment, floated fixed at 24px from the bottom-right, 48px square, appearing
 only after 300px of scroll through an opacity transition. It is `tabindex=-1` and non-interactive
@@ -452,7 +461,8 @@ a selected state the visitor cannot leave. States the visitor actually set — `
 - **Do** keep the two faces in their lanes: Josefin Sans for headings, Inter for reading, monospace
   for labels. Adding a fourth face, or loading a face from a CDN, is out of system.
 - **Do** set Display and Headline in uppercase and Title/Body in sentence case.
-- **Do** hold prose to the 68ch measure and the form to its 560px measure.
+- **Do** hold prose to the 68ch measure and the form to its 560px measure, and center a block on the
+  page's axis by capping it at the measure it already holds — never by narrowing what is inside.
 - **Do** give every pressable control a 44px target, except theme chips on a fine pointer, which stay
   above the 24px floor and return to 44px on touch.
 - **Do** mark depth with a 1px hairline or a tonal surface step; a 2px accent spine marks disclosure.

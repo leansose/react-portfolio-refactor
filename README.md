@@ -25,12 +25,13 @@ built with. Both are maintained documents — read them before changing anything
 ## Commands
 
 ```bash
-npm run dev          # Vite dev server
-npm run build        # tsc -b && vite build
-npm run preview      # serve the built dist/
-npm run lint         # oxlint
-npm run format       # rewrite the source with Prettier
-npm run format:check # fail if it has drifted
+npm run dev             # Vite dev server
+npm run build           # tsc -b && vite build
+npm run preview         # serve the built dist/
+npm run lint            # oxlint
+npm run format          # rewrite the source with Prettier
+npm run format:check    # fail if it has drifted
+npm run images:resample # re-encode every band JPEG into its AVIF and WebP
 ```
 
 ## Editing content
@@ -78,6 +79,13 @@ public/
 - **Marks.** Brand icons and the back-to-top arrow are flat single-colour bitmaps, so they are
   painted through CSS `mask` and take their colour from `--ink` or `--on-accent`. The artwork never
   changes; only the token does, which is why every mark reads correctly in both themes.
+- **Images.** Each band photograph ships three candidates per width — AVIF, WebP and the JPEG it came
+  from — and the carousel serves them through one `<picture>`: the sources run best-savings first and
+  the `img` keeps the JPEG for an engine that reads neither. A visitor downloads exactly one resource,
+  so the extra files cost repository size and buy bandwidth: the five thumbnails of the rail are 46 kB
+  of AVIF where they were 124 kB of JPEG, and the largest exposed photo is 68 kB where it was 179 kB.
+  `npm run images:resample` regenerates every candidate from its own JPEG at the same pixel box, so
+  nothing here resamples — it only re-encodes.
 
 ## Quality gates
 
@@ -86,7 +94,7 @@ public/
 | Formatting | `npm run format:check` | green; Prettier owns the source it covers |
 | Lint | `npm run lint` | 102 warnings, 0 errors — the warnings are the accepted baseline |
 | Types | `npx tsc -b` | `strict` and `noUncheckedIndexedAccess` on for both projects |
-| Build | `npm run build` | ~375 kB JS (118 kB gzip), ~34 kB CSS (7 kB gzip) |
+| Build | `npm run build` | ~451 kB JS (145 kB gzip), ~43 kB CSS (9 kB gzip) |
 
 **There is no test runner.** Nothing in this project is automated-tested, so typecheck, lint and
 reading the rendered page in a browser are the only verification available. Treat that as a fact
@@ -123,14 +131,17 @@ Work has followed the review's batches, in the order it set them. Done, oldest f
 | 10 — mobile navigation | below 768px the eight links collapse into a `Menu` disclosure instead of wrapping, so the header goes from 216px in five rows to 122px in two; the panel expands in flow — one 44px row per link, hairlines between them — and the theme chips stay outside it, so a change of theme never costs an extra tap. `Escape` closes and returns focus to the button, a tap outside closes, choosing a link closes, and crossing 768px with the panel open resets it to inline. Desktop is pixel-identical: the list's layout moved out of Tailwind utilities into a semantic `.nav-links`, because a rule in `@layer components` cannot override a utility on the same element |
 
 | 11 — provenance | the two OFL 1.1 texts fetched from the upstream `google/fonts` release now ship inside `public/fonts/` beside the four subsets they cover, and the carousel's intrinsic boxes name the candidates that actually resolve — 800×533, 1280×853, 1600×1059, 1600×1067, 1600×1067 — rather than the full-size originals batch 2 removed from the payload |
+| 12 — axis | the Music narrative and the contact block sit on the page's axis instead of the container's left edge, each at the measure it already held — line length and justification untouched, and the eyebrow or lead inside keeps the column's own left edge |
+| 13 — formats | every band photograph gained AVIF and WebP candidates at its JPEG's pixel box, served by one `<picture>` whose sources run best-savings first, plus the resample script that makes them regenerable: 46 kB of rail where 124 kB used to load, 68 kB for the largest exposed photo where it was 179 kB |
 
 Still open, in rough order of return:
 
 - **Band photo candidates.** The exposed column stopped at 760px, so slide 1 (800w) now resolves at one
   device pixel per CSS pixel with 5% of slack, and slide 2 (1280w) has room to spare. What is left is
   the 2x case: a retina viewport asks for 1520w, finds 800w on slide 1 and 1280w on slide 2, and upscales
-  the difference. No candidate bigger than the file exists, so closing this needs the two originals —
-  not a rebuild.
+  the difference. The re-encode did not change this — every format ships at its source's pixel box, so
+  there is still no candidate bigger than the file it came from. Closing it needs the two originals, not
+  a rebuild.
 
 ## Language
 
