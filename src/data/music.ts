@@ -23,6 +23,11 @@ export interface MusicLink {
   displayHeight: number;
 }
 
+/* `width` and `height` are the intrinsic box of the largest candidate that
+   actually ships, not of the original files: they are the only aspect ratio
+   the layout has before the photo arrives, and both the exposed frame and the
+   thumbnails are width-forced by CSS, so every slide settles at its own ratio
+   instead of all sliding to 1.5. */
 const photo = (
   file: string,
   alt: string,
@@ -57,8 +62,8 @@ export const BAND_PHOTOS: BandPhoto[] = [
     'amplifest',
     '@ Amplifest 2015',
     'Photo by Lais Pereira',
-    2048,
-    1356,
+    1600,
+    1059,
     `${publicUrl('band/3-1600.jpg')} 1600w`,
   ),
   photo(
@@ -66,8 +71,8 @@ export const BAND_PHOTOS: BandPhoto[] = [
     'barracuda',
     '@ Barracuda 2020',
     'Photo by Pedro Sousa',
-    5184,
-    3456,
+    1600,
+    1067,
     `${publicUrl('band/4-1600.jpg')} 1600w`,
   ),
   photo(
@@ -75,8 +80,8 @@ export const BAND_PHOTOS: BandPhoto[] = [
     'ferro bar',
     '@ Ferro Bar 2019',
     'Photo by David Madeira',
-    5251,
-    3501,
+    1600,
+    1067,
     `${publicUrl('band/5-1600.jpg')} 1600w`,
   ),
 ];
