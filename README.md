@@ -70,7 +70,11 @@ public/
   Spacing and rhythm are `clamp()` on **width** — window height never enters the arithmetic, so a
   tall phone is a narrow column and gains nothing from a taller gap.
 - **Type.** Josefin Sans for display, Inter for body and metadata, both hosted locally in
-  `public/fonts/` with drawn italics rather than the browser's sheared approximation.
+  `public/fonts/` with drawn italics rather than the browser's sheared approximation. Each family is
+  used under SIL OFL 1.1, and the licence travels with the files it covers: `Inter-OFL.txt` and
+  `JosefinSans-OFL.txt` sit beside the four subsets, are copied to `dist/fonts/` by the build, and come
+  from the upstream `google/fonts` release rather than being retyped. Josefin Sans carries a Reserved
+  Font Name, so it keeps that exact name; Inter declares none.
 - **Marks.** Brand icons and the back-to-top arrow are flat single-colour bitmaps, so they are
   painted through CSS `mask` and take their colour from `--ink` or `--on-accent`. The artwork never
   changes; only the token does, which is why every mark reads correctly in both themes.
@@ -118,12 +122,15 @@ Work has followed the review's batches, in the order it set them. Done, oldest f
 | 9 — prose and exposure | the About and Music narratives justified with hyphenation on, so both edges hold; the exposed band photo cut from 1024px to a centred 760px column with its caption, which stops the media frame from painting a band of raised ground either side; the thumbnail rail sized to its thumbs and centred with its arrows, which removes the gap that used to open between the last thumb and the next arrow on a wide viewport; a theme swap now suppresses every colour transition for one frame, so the page repaints into the new theme instead of smearing across it |
 | 10 — mobile navigation | below 768px the eight links collapse into a `Menu` disclosure instead of wrapping, so the header goes from 216px in five rows to 122px in two; the panel expands in flow — one 44px row per link, hairlines between them — and the theme chips stay outside it, so a change of theme never costs an extra tap. `Escape` closes and returns focus to the button, a tap outside closes, choosing a link closes, and crossing 768px with the panel open resets it to inline. Desktop is pixel-identical: the list's layout moved out of Tailwind utilities into a semantic `.nav-links`, because a rule in `@layer components` cannot override a utility on the same element |
 
+| 11 — provenance | the two OFL 1.1 texts fetched from the upstream `google/fonts` release now ship inside `public/fonts/` beside the four subsets they cover, and the carousel's intrinsic boxes name the candidates that actually resolve — 800×533, 1280×853, 1600×1059, 1600×1067, 1600×1067 — rather than the full-size originals batch 2 removed from the payload |
+
 Still open, in rough order of return:
 
-- **Band photo candidate.** Slide 1 tops out at 800w, so on a large viewport it is the one image
-  that upscales instead of resolving.
-- **Licences.** The hosted fonts are OFL-licensed, but no licence file ships beside them in
-  `public/fonts/`.
+- **Band photo candidates.** The exposed column stopped at 760px, so slide 1 (800w) now resolves at one
+  device pixel per CSS pixel with 5% of slack, and slide 2 (1280w) has room to spare. What is left is
+  the 2x case: a retina viewport asks for 1520w, finds 800w on slide 1 and 1280w on slide 2, and upscales
+  the difference. No candidate bigger than the file exists, so closing this needs the two originals —
+  not a rebuild.
 
 ## Language
 

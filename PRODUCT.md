@@ -43,8 +43,9 @@ pricing, no account, and no content strategy.
 - Content is separated from presentation: every section reads typed modules in `src/data/`
   (`profile`, `aboutContent`, `skills`, `projects`, `education`, `certifications`, `workExperience`,
   `music`, `contact`, `navigation`). Editing the site's facts means editing those modules, not JSX.
-- One scrollable page, anchor-navigated in a sticky navbar, in this order: About, Skills & Tools,
-  Projects, Education, Certifications, Work Experience, Music, Contact.
+- One scrollable page, anchor-navigated in this order: About, Skills & Tools, Projects, Education,
+  Certifications, Work Experience, Music, Contact. The bar is sticky from 768px, where the eight links
+  sit inline; below that it stays static and the links collapse into a `Menu` disclosure.
 - The visitor's real conditions: desktop and mobile browsers, light and dark theme (system
   preference respected, manual choice persisted as `portfolio-theme` in localStorage), English only.
 - Motion already behaves under `prefers-reduced-motion`; interactive elements already carry
@@ -69,15 +70,18 @@ pricing, no account, and no content strategy.
 - **Target URL: a domain root** (user site or custom domain), decided. The build nevertheless runs
   with `base: './'` and resolves every `public/` path through `src/utils/url.ts`, so the same
   artifact also serves from a project subpath without reconfiguring anything.
-- **Deploy is configured, not yet enabled.** `.github/workflows/deploy.yml` lints, typechecks, builds
-  and publishes `dist/` on every push to `main`. Pages still has to be switched to **GitHub Actions**
-  as its source in the repository settings — a dashboard step this repo cannot do for itself.
+- **Deploy runs.** `.github/workflows/deploy.yml` lints, typechecks, builds and publishes `dist/` on
+  every push to `main`, and the result is live at
+  `https://leansose.github.io/react-portfolio-refactor/`. The workflow is the only thing that publishes;
+  no artifact is deployed by hand.
 - **The repository is public.** The Web3Forms access key ships inside the bundle and is readable by
   anyone; that is normal for a client-side form, and it is also why the endpoint accepts unsolicited
-  submissions. No honeypot field exists yet.
+  submissions. The form carries a `botcheck` honeypot for those submissions.
 - **Language:** English only. Adding a language switcher or Portuguese UI copy is out of scope by
   decision, not by omission.
-- **Typography is locally hosted** (`public/fonts`: Josefin Sans, Inter). No external font CDN.
+- **Typography is locally hosted** (`public/fonts`: Josefin Sans, Inter). No external font CDN. Both
+  families are used under SIL Open Font License 1.1, and the licence text ships beside the subsets it
+  covers.
 - **Claims the site may make about current status:** location and work model, and availability for
   roles. **The specific values are not yet supplied** and must come from Leandro before any copy
   states them — do not write "remote", "Porto-based", "relocation", "immediately available" or a
@@ -109,7 +113,9 @@ Real content future work may use and must not dilute:
   public repository URLs under `github.com/leansose`.
 - `src/data/workExperience.ts` — dated timeline 2013–present: Freelance Software Tester at
   BetaTesting (Feb 2026–) and roles at NOS Comunicações SA including Team Leader – Sales Team.
-- `src/data/certifications.ts` (4 entries), `src/data/education.ts` (2), `src/data/skills.ts` (9).
+- `src/data/certifications.ts` (3 category groups holding 8 dated certifications),
+  `src/data/education.ts` (one Master's-coursework entry with two focus areas), `src/data/skills.ts`
+  (8 skill rows).
 - `src/data/aboutContent.ts` — first-person introduction, written by the author.
 - `src/data/music.ts` + `public/band/` — five live-performance photographs with venue and year
   (Post-Amplifest Session 2014, Amplifest 2015, Barracuda 2020, Ferro Bar 2019), responsive
@@ -136,8 +142,9 @@ availability or work location.
 
 No formal accessibility standard has been adopted for this product — recorded as an open decision,
 not an absence of interest. What is already true in the implementation: theme follows
-`prefers-color-scheme` with a user override, animations and the band carousel's auto-advance check
-`prefers-reduced-motion`, interactive elements define `:focus-visible` states, and components carry
+`prefers-color-scheme` with a user override, animations and the band carousel's slide change check
+`prefers-reduced-motion` — the carousel has no auto-advance, every move is a click, a key or a
+scroll-snap — interactive elements define `:focus-visible` states, and components carry
 ARIA attributes. The site is read by hiring strangers on varying devices and connection quality, so
 keyboard completeness, contrast in both themes, and text scaling are the areas future work should
 verify rather than assume.
