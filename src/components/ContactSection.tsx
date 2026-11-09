@@ -49,52 +49,55 @@ function ContactSection() {
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="section" tabIndex={-1}>
-      <div className="section-head">
-        <h2 id="contact-heading" className="section-title">
-          Get in Touch
-        </h2>
-        <p className="lead measure">
-          Feel free to contact if you want to collaborate!
-          <br />
-          <br />
-          Let's talk about future projects and how we can work together{' '}
-          {/* The emoji this replaces sat inside the sentence, so the mark takes the
-              text's own size and colour instead of getting a class of its own. */}
-          <SentimentSatisfiedAlt fontSize="inherit" />
-          <br />
-        </p>
-      </div>
-
-      <form
-        action={CONTACT_FORM.endpoint}
-        method="post"
-        noValidate
-        className="section-body max-w-[var(--measure-form)]"
-        onSubmit={send}
-      >
-        <input type="hidden" name="access_key" value={CONTACT_FORM.accessKey} />
-        <input type="hidden" name="subject" value={CONTACT_FORM.subject} />
-        <input type="hidden" name="from_name" value={CONTACT_FORM.fromName} />
-        <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-
-        <div className="stack">
-          {CONTACT_FIELDS.map((field) => (
-            <TextField key={field.name} field={field} register={register} error={errors[field.name]?.message} />
-          ))}
+      <div className="column-form">
+        <div className="section-head">
+          <h2 id="contact-heading" className="section-title">
+            Get in Touch
+          </h2>
+          <p className="lead measure">
+            Feel free to contact if you want to collaborate!
+            <br />
+            <br />
+            Let's talk about future projects and how we can work together{' '}
+            {/* The emoji this replaces sat inside the sentence, so the mark takes the
+                text's own size and colour instead of getting a class of its own. */}
+            <SentimentSatisfiedAlt fontSize="inherit" />
+            <br />
+          </p>
         </div>
 
-        <p
-          className="form-status"
-          role="status"
-          data-status={status === 'sent' || status === 'failed' ? status : undefined}
-        >
-          {status === 'sent' ? SENT_COPY : status === 'failed' ? FAILED_COPY : ''}
-        </p>
+        <form action={CONTACT_FORM.endpoint} method="post" noValidate className="section-body" onSubmit={send}>
+          <input type="hidden" name="access_key" value={CONTACT_FORM.accessKey} />
+          <input type="hidden" name="subject" value={CONTACT_FORM.subject} />
+          <input type="hidden" name="from_name" value={CONTACT_FORM.fromName} />
+          <input
+            type="checkbox"
+            name="botcheck"
+            className="hidden"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
 
-        <button type="submit" className="btn btn-primary mt-2" disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending…' : 'Send Message'}
-        </button>
-      </form>
+          <div className="stack">
+            {CONTACT_FIELDS.map((field) => (
+              <TextField key={field.name} field={field} register={register} error={errors[field.name]?.message} />
+            ))}
+          </div>
+
+          <p
+            className="form-status"
+            role="status"
+            data-status={status === 'sent' || status === 'failed' ? status : undefined}
+          >
+            {status === 'sent' ? SENT_COPY : status === 'failed' ? FAILED_COPY : ''}
+          </p>
+
+          <button type="submit" className="btn btn-primary mt-2" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Sending…' : 'Send Message'}
+          </button>
+        </form>
+      </div>
     </section>
   );
 }

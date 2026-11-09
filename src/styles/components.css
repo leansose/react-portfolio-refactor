@@ -29,6 +29,20 @@
     margin-block-start: var(--space-stack);
   }
 
+  /* Two blocks that sit on the page's axis instead of the container's left
+     edge. Each takes the measure it already held, so line length and
+     justification never move — only the position. An eyebrow or head inside
+     keeps its own left edge, which becomes the column's. */
+  .column-measure {
+    max-inline-size: var(--measure-prose);
+    margin-inline: auto;
+  }
+
+  .column-form {
+    max-inline-size: var(--measure-form);
+    margin-inline: auto;
+  }
+
   .stack > * + * {
     margin-block-start: var(--space-sm);
   }

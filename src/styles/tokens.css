@@ -37,6 +37,7 @@
   --nav-offset: 0px;
   --footer-pad-block: clamp(48px, 4vw + 24px, 80px);
   --space-stack: clamp(32px, 2vw + 24px, 48px);
+  --measure-prose: 68ch;
   --measure-form: 560px;
 
   --radius-sm: 3px;
