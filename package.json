@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "images:resample": "node scripts/resample-band.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "oxlint": "^1.89.0",
     "prettier": "3.9.10",
+    "sharp": "^0.35.5",
     "typescript": "~7.0.2",
     "vite": "^8.3.5"
   }
