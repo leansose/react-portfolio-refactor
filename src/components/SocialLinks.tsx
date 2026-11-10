@@ -14,7 +14,7 @@ const SIZES = {
 
 function SocialLinks({ links, ariaLabel, size = 45 }: SocialLinksProps) {
   return (
-    <ul aria-label={ariaLabel} className="flex flex-wrap gap-5">
+    <ul aria-label={ariaLabel} className="flex flex-wrap gap-6">
       {links.map((link) => (
         <li key={link.href}>
           <a href={link.href} target="_blank" rel="noopener noreferrer" className="icon-link">

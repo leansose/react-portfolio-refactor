@@ -26,7 +26,7 @@ function SkillCard({ icon: Icon, title, unit, items }: SkillCardProps) {
           +
         </span>
       </summary>
-      <ul role="list" className="row-body mt-3 flex flex-wrap gap-x-4 gap-y-1">
+      <ul role="list" className="row-body mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {items.map((item) => (
           <li key={item} className="meta">
             {item}

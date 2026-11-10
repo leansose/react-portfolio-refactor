@@ -46,7 +46,7 @@ function Navbar() {
 
   return (
     <header ref={navBarRef} className="nav-bar" data-menu-open={open ? 'true' : undefined}>
-      <nav aria-label="Main" className="shell flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
+      <nav aria-label="Main" className="shell flex flex-wrap items-center gap-x-6 gap-y-2 py-4">
         <p className="mr-auto font-mono text-sm uppercase tracking-[0.08em] text-ink">
           <span className="text-accent">&lt;qa&gt;</span> {PROFILE.logoName}{' '}
           <span className="text-accent">&lt;/qa&gt;</span>

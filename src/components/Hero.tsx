@@ -11,7 +11,7 @@ function Hero() {
         <p className="lead measure">{PROFILE.tagline}</p>
       </div>
       <div className="section-body stack">
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2">
           <a href="#contact" className="btn btn-primary">
             Get in touch
           </a>

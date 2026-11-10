@@ -380,7 +380,9 @@ stroke in the system tuned to the 3:1 non-text contrast a control boundary needs
 - **Style:** a single bar in the page surface. From 768px the eight links sit inline on one line, the
   bar is sticky and a bottom hairline separates it from the page. Below 768px the bar stays static and
   holds two rows — the wordmark and a `Menu` button, then the three theme chips — with the eight links
-  expanding out of that button in flow, one 44px row each, separated by `--rule` hairlines.
+  expanding out of that button in flow, one 44px row each, separated by `--rule` hairlines, on the same
+  280ms `row-reveal` the accordion rows use. Closing is instant: nothing is learned by watching a
+  panel you dismissed leave.
 - **Typography:** the wordmark is monospace 0.875rem uppercase in ink, wrapped in Pass Green `<qa>`
   and `</qa>` brackets — the identity's only code-flavoured gesture, and it stays a label, not a
   decoration. Links are monospace 0.6875rem uppercase with 0.08em tracking in softened ink.
@@ -429,8 +431,9 @@ border. The active thumb is full opacity
 with a 2px Pass Green border; focus offset is 4px. Slide changes remount by key and replay a
 35%→100% opacity fade over 280ms. Nothing auto-advances: the slide moves only when the visitor
 clicks an arrow, taps a thumbnail, or uses arrows/Home/End on the focused rail, and the caption
-carries the position as `01 / NN` in tabular numerals. Reduced motion removes the smooth scroll to
-the thumbnail, not the fade.
+carries the position as `01 / NN` in tabular numerals. The global reduced-motion guard collapses this
+fade's animation duration too, so under `reduce` the slide swaps instantly — the photo it lands on is
+always the same one, and nothing is lost by arriving without the fade.
 
 Each photo is one `<picture>` in both slots: AVIF first, WebP second, and the JPEG as the `img` an
 engine that reads neither still finds. The `sizes` attribute names the 760px column (or the 160px
@@ -446,8 +449,9 @@ while hidden, so a floating control never traps a keyboard press it cannot see.
 ### Motion Language
 150ms for anything the user causes, 280ms for anything that reveals content, always on
 `cubic-bezier(0.165, 0.84, 0.44, 1)`. Properties are named individually in every transition —
-`background-color`, `border-color`, `color`, `box-shadow`, `transform` — never `all`. Press feedback
-is a 1px translate, not a scale. There is exactly one entrance animation per region and one global
+`background-color`, `border-color`, `color`, `box-shadow`, `opacity`, `transform` — never `all`. Press
+feedback is a 1px translate, not a scale, and it survives a control being hidden by opacity rather than
+removed. There is exactly one entrance animation per region and one global
 `prefers-reduced-motion: reduce` guard that collapses durations to 0.01ms.
 
 State that only a pointer can cause is guarded the same way: every `:hover` rule in the system sits

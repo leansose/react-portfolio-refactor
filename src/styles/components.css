@@ -86,6 +86,7 @@
       border-color var(--duration-fast) var(--ease-out),
       color var(--duration-fast) var(--ease-out),
       box-shadow var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out),
       transform var(--duration-fast) var(--ease-out);
   }
 
@@ -102,7 +103,7 @@
     }
   }
 
-  .btn-primary:active {
+  .btn-primary:active:not(:disabled) {
     transform: translateY(1px);
   }
 
@@ -273,6 +274,7 @@
 
     .nav-bar[data-menu-open='true'] .nav-links {
       display: flex;
+      animation: row-reveal var(--duration-slow) var(--ease-out);
     }
 
     /* A full-width 44px row per destination, separated by the same hairline
