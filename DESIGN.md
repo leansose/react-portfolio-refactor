@@ -258,7 +258,9 @@ Content lists use `.stack` (16px), dense row lists use `.sub-list` (8px vertical
 with a 1px top rule), and the form is capped at a 560px measure. Two blocks leave the container's left
 edge on purpose: `.column-measure` puts a prose body on the page's axis at the 68ch it already held, and
 `.column-form` does the same for the contact head and form together at 560px. Neither changes a line
-length — an eyebrow or lead inside keeps its left edge, which simply becomes the column's.
+length — an eyebrow or lead inside keeps its left edge, which simply becomes the column's. The music
+links take the same column and `justify-end`, so the last logo ends on the measure's right edge; that
+edge is a consequence of the column, not a margin measured against it.
 
 Responsive change is behavioural, not decorative. Below 768px the navigation bar stops being sticky and
 its eight links collapse into a `Menu` disclosure rather than wrapping — five wrapped rows pinned a

@@ -17,7 +17,7 @@ function MusicSection() {
       </div>
 
       <div className="section-body column-measure">
-        <p className="eyebrow p-4">ABOUT MY MUSIC EXPERIENCE</p>
+        <p className="eyebrow">ABOUT MY MUSIC EXPERIENCE</p>
         <div className="stack">
           {MUSIC_DESCRIPTION.map((segments, index) => (
             <p key={index} className="prose measure justified">
@@ -27,7 +27,13 @@ function MusicSection() {
         </div>
       </div>
 
-      <ul aria-label="JUSEPH music links" className="section-body flex flex-wrap items-center justify-end mr-55 gap-6 p-4">
+      {/* The same centred column as the narrative, so the last logo ends on the
+          measure's right edge at every width — a fixed margin would only hold
+          at the one viewport it was measured at. */}
+      <ul
+        aria-label="JUSEPH music links"
+        className="section-body column-measure flex flex-wrap items-center justify-end gap-6"
+      >
         {MUSIC_LINKS.map((link) => (
           <li key={link.href}>
             <a href={link.href} target="_blank" rel="noopener noreferrer" className="logo-link">

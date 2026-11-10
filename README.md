@@ -133,6 +133,7 @@ Work has followed the review's batches, in the order it set them. Done, oldest f
 | 11 — provenance | the two OFL 1.1 texts fetched from the upstream `google/fonts` release now ship inside `public/fonts/` beside the four subsets they cover, and the carousel's intrinsic boxes name the candidates that actually resolve — 800×533, 1280×853, 1600×1059, 1600×1067, 1600×1067 — rather than the full-size originals batch 2 removed from the payload |
 | 12 — axis | the Music narrative and the contact block sit on the page's axis instead of the container's left edge, each at the measure it already held — line length and justification untouched, and the eyebrow or lead inside keeps the column's own left edge |
 | 13 — formats | every band photograph gained AVIF and WebP candidates at its JPEG's pixel box, served by one `<picture>` whose sources run best-savings first, plus the resample script that makes them regenerable: 46 kB of rail where 124 kB used to load, 68 kB for the largest exposed photo where it was 179 kB |
+| 14 — logos | the music links share the narrative's centred column and end right-aligned, so the last logo lands on the measure's right edge — 0px of drift measured at both a 1150px shell and the natural narrow one. A fixed `mr-55` was tried first and is wrong by construction: 220px is the leftover only at one viewport, and the `p-4` beside it pulled the row 16px short of the edge it aimed at |
 
 Still open, in rough order of return:
 
