@@ -68,7 +68,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     icon: Laptop,
     title: 'Web Development',
     unit: 'tools',
-    items: ['HTML', 'CSS', 'Tailwind'],
+    items: ['HTML5', 'CSS3', 'React', 'Next.js', 'Tailwind CSS'],
   },
   {
     icon: Autorenew,
