@@ -19,10 +19,9 @@ export const CERTIFICATION_GROUPS: CertificationGroup[] = [
     category: 'Frontend Development',
     items: [
       {
-        period: 'Sep 2026 - Present',
+        period: 'Sep - Nov 2026',
         datetime: '2026-09',
-        description: normalizeText(`Front-End Web Development with HTML, CSS, and
-          JavaScript`),
+        description: normalizeText(`Junior Frontend Data Developer`),
         school: 'Bytes4Future',
       },
     ],
